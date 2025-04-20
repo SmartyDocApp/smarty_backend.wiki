@@ -1,103 +1,126 @@
 ## Vision Statement
 
-Le Système de Gestion Documentaire Intelligent (SGDI) Phase 1 établit les fondations d'un écosystème documentaire complet alliant gestion personnelle et collaboration, tout en préparant l'évolution vers une plateforme cognitive sociale dans les phases ultérieures.
+Intelligent Document Management System (IDMS) – Phase 1
+Phase 1 lays the foundation for a comprehensive document ecosystem combining personal management and collaboration, while preparing for the evolution toward a cognitive social platform in later phases.
 
-## Phase 1 - Fonctionnalités Élargies
+Phase 1 – Expanded Features
+1. Core Document Management
+Intuitive interface with light/dark mode
 
-### 1. Gestion Documentaire Fondamentale
-- **Interface intuitive** avec mode clair/sombre
-- **Upload/téléchargement** de documents avec prévisualisation
-- **Catégorisation manuelle** et système de tags
-- **Recherche en texte intégral** basique
+Upload/download documents with preview
 
-### 2. Espaces Collaboratifs (Workspaces)
-- **Création et gestion** d'espaces de travail
-- **Structure hiérarchique** simple (dossiers/sections)
-- **Contrôle d'accès** basé sur les rôles
-- **Chat textuel** intégré par workspace
+Manual categorization and tag system
 
-### 3. Circulation Documentaire Complète
-- **Documents personnels** gérés individuellement
-- **Documents de workspace** partagés collectivement
-- **Partage bidirectionnel**:
-  - Personnel → Workspace
-  - Workspace → Personnel
-- **Métadonnées d'origine** pour tracer la provenance des documents
+Basic full-text search
 
-### 4. Système d'Utilisateurs & Permissions
-- **Trois niveaux de rôles**:
-  - Administrateurs (gestion globale)
-  - Créateurs de contenu (ex: enseignants)
-  - Participants (ex: étudiants)
-- **Permissions granulaires** sur les documents et workspaces
+2. Collaborative Workspaces
+Creation and management of workspaces
 
-## Architecture Technique
+Simple hierarchical structure (folders/sections)
 
-### Frontend (React)
-- **Interface à double contexte**:
-  - Espace personnel (Mes Documents)
-  - Espaces collaboratifs (Workspaces)
-- **Composants d'interface** pour:
-  - Gestion documentaire
-  - Navigation entre espaces
-  - Communication en temps réel
-  - Prévisualisation de contenus
+Role-based access control
 
-### Backend (Spring Boot)
-- **API RESTful** pour opérations CRUD
-- **WebSockets** pour fonctionnalités en temps réel (chat)
-- **Services de document** avec modèle de référence complexe
-- **Système d'autorisation** multi-niveaux
+Integrated text chat per workspace
 
-### Stockage Hybride
-- **MySQL**: 
-  - Métadonnées structurées
-  - Relations utilisateurs/documents/workspaces
-  - Permissions et contrôles d'accès
-- **MongoDB**: 
-  - Contenu des documents
-  - Messages de chat
-  - Données flexibles et extensibles
+3. Complete Document Circulation
+Individually managed personal documents
 
-## Flux de Travail Utilisateur
+Shared workspace documents
 
-### 1. Pour un Utilisateur Standard (Étudiant)
-```
+Bidirectional sharing:
+
+Personal → Workspace
+
+Workspace → Personal
+
+Origin metadata to track document sources
+
+4. User & Permission System
+Three role levels:
+
+Administrators (global management)
+
+Content Creators (e.g., teachers)
+
+Participants (e.g., students)
+
+Granular permissions on documents and workspaces
+
+Technical Architecture
+Frontend (React)
+Dual-context interface:
+
+Personal Space (My Documents)
+
+Collaborative Workspaces
+
+Interface components for:
+
+Document management
+
+Navigation between spaces
+
+Real-time communication
+
+Content preview
+
+Backend (Spring Boot)
+RESTful API for CRUD operations
+
+WebSockets for real-time features (chat)
+
+Document services with complex reference model
+
+Multi-level authorization system
+
+Hybrid Storage
+MySQL:
+
+Structured metadata
+
+User/document/workspace relationships
+
+Permissions and access controls
+
+MongoDB:
+
+Document content
+
+Chat messages
+
+Flexible and extensible data
+
+User Workflow
+1. For a Standard User (Student)
+css
+Copier
+Modifier
 ┌─────────────────────────┐                  ┌─────────────────────────┐
 │                         │  ┌───────────┐   │                         │
 │                         │  │           │   │                         │
-│    ESPACE PERSONNEL     │◄─┤  PARTAGE  ├──►│    ESPACES WORKSPACE    │
+│    PERSONAL SPACE       │◄─┤  SHARING  ├──►│    WORKSPACE AREAS      │
 │                         │  │           │   │                         │
 │                         │  └───────────┘   │                         │
 └─────────────────────────┘                  └─────────────────────────┘
-  ▲ Upload documents         Bidirectionnel     Collaboration en temps réel
-  ▲ Organisation             des documents      Communication par chat
-  ▲ Catégorisation                              Partage contextuel
-```
+  ▲ Upload documents         Bidirectional     Real-time collaboration  
+  ▲ Organization             document flow     Chat-based communication  
+  ▲ Categorization                              Contextual sharing  
+2. For a Content Creator (Teacher)
+Create and manage workspaces
 
-### 2. Pour un Créateur de Contenu (Enseignant)
-- Création et gestion de workspaces
-- Ajout/suppression de participants
-- Distribution de documents
-- Animation des discussions
-- Organisation structurée du contenu
+Add/remove participants
 
-### 3. Pour un Administrateur
-- Gestion des utilisateurs
-- Supervision des workspaces
-- Configuration système
-- Monitoring de performance
+Distribute documents
 
-## Différentiateurs Clés par Rapport à la Vision Initiale
+Animate discussions
 
-1. **Accélération des fonctionnalités collaboratives**:
-   - Introduction précoce des espaces de travail partagés
-   - Ajout du chat dès la Phase 1
+Structure content organization
 
-2. **Modèle de document plus flexible**:
-   - Circulation bidirectionnelle
-   - Contextes multiples pour un même document
+3. For an Administrator
+Manage users
 
-3. **Expérience utilisateur enrichie**:
-   - Interface à double contexte
-   - Flux de travail intuitif entre personnel et collectif
+Supervise workspaces
+
+System configuration
+
+Performance monitoring
