@@ -8,6 +8,8 @@
 ### Conception Phase:
 [Backend_Architecture](https://github.com/SmartyDocApp/smarty_backend/wiki/Architecture-backend)
 
+[MCD Diagram in Mermaid](https://github.com/SmartyDocApp/smarty_backend/wiki/MCD-Diagram-in-Mermaid)
+
 
 ### User-Services:
 [JWT test on Postman](https://github.com/SmartyDocApp/smarty_backend/wiki/JWT-in-Postman)
