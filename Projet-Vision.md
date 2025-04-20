@@ -95,13 +95,6 @@ User Workflow
 css
 Copier
 Modifier
-┌─────────────────────────┐                  ┌─────────────────────────┐
-│                         │  ┌───────────┐   │                         │
-│                         │  │           │   │                         │
-│    PERSONAL SPACE       │◄─┤  SHARING  ├──►│    WORKSPACE AREAS      │
-│                         │  │           │   │                         │
-│                         │  └───────────┘   │                         │
-└─────────────────────────┘                  └─────────────────────────┘
   ▲ Upload documents         Bidirectional     Real-time collaboration  
   ▲ Organization             document flow     Chat-based communication  
   ▲ Categorization                              Contextual sharing  
