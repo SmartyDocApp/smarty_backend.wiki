@@ -6,7 +6,7 @@
 [Project Vision](https://github.com/SmartyDocApp/smarty_backend/wiki/Projet-Vision)
 
 ----------------------------------------------------------------------------------------------------------------------------------------------
-## Next Summary documentation : 
+## Summary documentation : 
 
 ### Conception Phase:
 
