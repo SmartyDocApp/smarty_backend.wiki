@@ -1,0 +1,1 @@
+[JWT test on Postman](https://github.com/SmartyDocApp/smarty_backend/wiki/JWT-in-Postman)
