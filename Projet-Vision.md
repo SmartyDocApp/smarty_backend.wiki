@@ -3,6 +3,10 @@
 # Intelligent Document Management System -- AKA Smarty 
 This phase lays the foundation for a comprehensive document ecosystem combining personal management and collaboration, while preparing for the evolution toward a cognitive social platform in later phases.
 
+![Sélection visuelle](https://github.com/user-attachments/assets/b5311b71-45b0-44ba-b6e2-efe69f66adc1)
+
+
+
 ## Expanded Features
 ### 1. Core Document Management
 Intuitive interface with light/dark mode
