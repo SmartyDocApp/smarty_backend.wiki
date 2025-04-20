@@ -1,10 +1,10 @@
-## Vision Statement
+# Vision Statement
 
-Intelligent Document Management System (IDMS) – Phase 1
-Phase 1 lays the foundation for a comprehensive document ecosystem combining personal management and collaboration, while preparing for the evolution toward a cognitive social platform in later phases.
+# Intelligent Document Management System -- AKA Smarty 
+This phase lays the foundation for a comprehensive document ecosystem combining personal management and collaboration, while preparing for the evolution toward a cognitive social platform in later phases.
 
-Phase 1 – Expanded Features
-1. Core Document Management
+## Expanded Features
+### 1. Core Document Management
 Intuitive interface with light/dark mode
 
 Upload/download documents with preview
@@ -13,7 +13,7 @@ Manual categorization and tag system
 
 Basic full-text search
 
-2. Collaborative Workspaces
+### 2. Collaborative Workspaces
 Creation and management of workspaces
 
 Simple hierarchical structure (folders/sections)
@@ -22,7 +22,7 @@ Role-based access control
 
 Integrated text chat per workspace
 
-3. Complete Document Circulation
+### 3. Complete Document Circulation
 Individually managed personal documents
 
 Shared workspace documents
@@ -35,7 +35,7 @@ Workspace → Personal
 
 Origin metadata to track document sources
 
-4. User & Permission System
+### 4. User & Permission System
 Three role levels:
 
 Administrators (global management)
@@ -90,15 +90,13 @@ Chat messages
 
 Flexible and extensible data
 
-User Workflow
+### User Workflow
 1. For a Standard User (Student)
-css
-Copier
-Modifier
+
   ▲ Upload documents         Bidirectional     Real-time collaboration  
   ▲ Organization             document flow     Chat-based communication  
   ▲ Categorization                              Contextual sharing  
-2. For a Content Creator (Teacher)
+### 2. For a Content Creator (Teacher)
 Create and manage workspaces
 
 Add/remove participants
@@ -109,7 +107,7 @@ Animate discussions
 
 Structure content organization
 
-3. For an Administrator
+### 3. For an Administrator
 Manage users
 
 Supervise workspaces
