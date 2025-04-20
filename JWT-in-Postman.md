@@ -1,4 +1,4 @@
-# 2 approche: 
+# 2 approches: 
 
 ## Générer le token depuis Postman (meilleure):
 
