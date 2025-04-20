@@ -2,10 +2,14 @@
 
 ## Here I will document all useful and important informations that I went throughout my journey  🚀
 
+### Overview of the Project Vision:
+[Project Vision](https://github.com/SmartyDocApp/smarty_backend/wiki/Projet-Vision)
+
 ----------------------------------------------------------------------------------------------------------------------------------------------
 ## Next Summary documentation : 
 
 ### Conception Phase:
+
 
 [Backend_Architecture](https://github.com/SmartyDocApp/smarty_backend/wiki/Architecture-backend)
 
