@@ -6,6 +6,7 @@
 ## Next Summary documentation : 
 
 ### Conception Phase:
+
 [Backend_Architecture](https://github.com/SmartyDocApp/smarty_backend/wiki/Architecture-backend)
 
 [MCD Diagram in Mermaid](https://github.com/SmartyDocApp/smarty_backend/wiki/MCD-Diagram-in-Mermaid)
