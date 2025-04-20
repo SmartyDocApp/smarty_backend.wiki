@@ -2,6 +2,12 @@
 
 ## Here I will document all useful and important informations that I went throughout my journey  🚀
 
-### Next Summary documentation : 
+----------------------------------------------------------------------------------------------------------------------------------------------
+## Next Summary documentation : 
 
+### Conception Phase:
+[Backend_Architecture](https://github.com/SmartyDocApp/smarty_backend/wiki/Architecture-backend)
+
+
+### User-Services:
 [JWT test on Postman](https://github.com/SmartyDocApp/smarty_backend/wiki/JWT-in-Postman)
