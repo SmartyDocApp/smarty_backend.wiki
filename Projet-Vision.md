@@ -39,6 +39,8 @@ Workspace → Personal
 
 Origin metadata to track document sources
 
+![Sélection visuelle (1)](https://github.com/user-attachments/assets/2d25f36e-65ed-4e5d-8e31-da4524a7a9c9)
+
 ### 4. User & Permission System
 Three role levels:
 
@@ -110,6 +112,9 @@ Distribute documents
 Animate discussions
 
 Structure content organization
+
+![Sélection visuelle (2)](https://github.com/user-attachments/assets/95c4e26f-21c0-479d-8da1-5eae27791f44)
+
 
 ### 3. For an Administrator
 Manage users
