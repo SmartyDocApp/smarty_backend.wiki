@@ -27,4 +27,8 @@ Good to know:
 - [What are Headers ( also in Spring Cloud Gateway Context)](https://github.com/SmartyDocApp/smarty_backend/wiki/What-Headers-are-%3F)
 
 ## Summary:
+### Config/:
+- [Application.yml](https://github.com/SmartyDocApp/smarty_backend/wiki/Application.yml-(-ressources))
+
+
 - [FallBack method (FallBackController)](https://github.com/SmartyDocApp/smarty_backend/wiki/FallBacks-in-Api%E2%80%90gateway)
