@@ -21,4 +21,4 @@
 
 
 ## Api-gateway:
-[What are Headers ( also in Spring Cloud Gateway)](https://github.com/SmartyDocApp/smarty_backend/wiki/What-Headers-are-%3F)
+[What are Headers ( also in Spring Cloud Gateway Context)](https://github.com/SmartyDocApp/smarty_backend/wiki/What-Headers-are-%3F)
