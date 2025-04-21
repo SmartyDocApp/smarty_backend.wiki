@@ -18,3 +18,7 @@
 
 ### User-Services:
 [JWT test on Postman](https://github.com/SmartyDocApp/smarty_backend/wiki/JWT-in-Postman)
+
+
+## Api-gateway:
+[What are Headers ( also in Spring Cloud Gateway)](https://github.com/SmartyDocApp/smarty_backend/wiki/What-Headers-are-%3F)
