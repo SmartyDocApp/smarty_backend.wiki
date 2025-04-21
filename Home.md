@@ -16,7 +16,7 @@
 [MCD Diagram in Mermaid](https://github.com/SmartyDocApp/smarty_backend/wiki/MCD-Diagram-in-Mermaid)
 
 
-### User-Services:
+## User-Services:
 Good to know:
 
 - [JWT test on Postman](https://github.com/SmartyDocApp/smarty_backend/wiki/JWT-in-Postman)
