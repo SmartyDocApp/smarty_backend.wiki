@@ -32,3 +32,5 @@ Good to know:
 
 ### Core:
 - [FallBack method (FallBackController)](https://github.com/SmartyDocApp/smarty_backend/wiki/FallBacks-in-Api%E2%80%90gateway)
+
+- [CircuitBreaker](https://github.com/SmartyDocApp/smarty_backend/wiki/Circuit-breaker-(-Resilience4J))
