@@ -28,3 +28,13 @@ Fallbacks are part of an ecosystem of resilience patterns that also includes:
 - Increased system availability
 - Graceful degradation of features
 - Reduced impact of individual service failures
+
+----------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------
+
+# In My Project
+## Why using it :
+If the client tries to get things that user-service manage but the service doesn't work, the client can have a clear message and not a single blank page for example.
+
+## Example in code:
+<img width="812" alt="Capture d’écran 2025-04-21 à 09 40 38" src="https://github.com/user-attachments/assets/e8b81d6b-9340-4b3b-87b4-81c316d780f6" />
