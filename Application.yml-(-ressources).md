@@ -27,4 +27,5 @@
 
 ## The application.yml file with (AI Generated) comments: 
 
+[application.yml file](https://github.com/SmartyDocApp/smarty_backend/blob/dev/api-gateway/src/main/resources/application.yml)
 
