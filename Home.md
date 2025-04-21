@@ -30,5 +30,5 @@ Good to know:
 ### Config/:
 - [Application.yml](https://github.com/SmartyDocApp/smarty_backend/wiki/Application.yml-(-ressources))
 
-
+### Core:
 - [FallBack method (FallBackController)](https://github.com/SmartyDocApp/smarty_backend/wiki/FallBacks-in-Api%E2%80%90gateway)
