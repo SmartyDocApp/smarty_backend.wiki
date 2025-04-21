@@ -2,7 +2,7 @@
 
 ## Générer le token depuis Postman (meilleure):
 
-- 1. Dans l'onglet "Authorization" selectionner "JWT Bearer" et rempllisez les cases sur la gauche  comme suit:
+- 1. Dans l'onglet "Authorization" selectionner "JWT Bearer" et rempllisez les cases sur la droite  comme suit:
 
 <img width="1187" alt="Image" src="https://github.com/user-attachments/assets/47f9dadf-fab4-4933-91b4-b7d8327e7dcc" />
 
