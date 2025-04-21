@@ -1,0 +1,176 @@
+# Ap-Gateway configuration
+
+## What's inside:
+- 1. Server Configuration
+  - Basic settings for the Spring Boot server
+
+- 2. Spring Configuration 
+  - General settings for the Spring application
+
+- 3. Spring Cloud Gateway Configuration - Gateway-specific settings, including:
+
+- Service Discovery Configuration
+- Default filters applied to all routes
+- Rate limiting to prevent abuse
+
+- 4. Eureka Configuration 
+ - Settings for registering with service discovery
+
+- 5. Circuit Breaker Configuration 
+  - Detailed Resilience4j settings for each service
+
+- 6 . Time Limiter Configuration - Timeouts for calls to each service
+
+- 7. JWT Configuration - Secret key for token validation
+
+- 8. Actuator Configuration - Settings for monitoring and observability
+
+## The application.yml file with (AI Generated) comments: 
+
+`
+# -------------------------------------------------------------------------
+# SERVER CONFIGURATION
+# -------------------------------------------------------------------------
+server:
+  port: 8080  # Port on which the API Gateway will listen for incoming requests
+
+# -------------------------------------------------------------------------
+# SPRING CONFIGURATION
+# -------------------------------------------------------------------------
+spring:
+  application:
+    name: api-gateway  # Application name as it will appear in Eureka
+  
+  # -------------------------------------------------------------------------
+  # SPRING CLOUD GATEWAY CONFIGURATION
+  # -------------------------------------------------------------------------
+  cloud:
+    gateway:
+      # Automatic service discovery via Eureka
+      discovery:
+        locator:
+          enabled: true                # Enables automatic service discovery via Eureka
+          lower-case-service-id: true  # Converts service IDs to lowercase for routing
+      
+      # Filters applied to all routes
+      default-filters:
+        # Rate limiter configuration to prevent abuse
+        - name: RequestRateLimiter     # Limits the number of requests per period
+          args:
+            redis-rate-limiter:        # Redis-specific rate limiter configuration
+              replenishRate: 10        # Number of requests allowed per second
+              burstCapacity: 20        # Maximum number of burst requests
+              requestedTokens: 1       # Number of tokens consumed per request
+            key-resolver: "#{@ipKeyResolver}"  # Function to identify request origin (by IP)
+        
+        # Adding information in request and response headers
+        - AddRequestHeader=X-Request-Source, api-gateway  # Adds a header indicating the request source
+        - AddResponseHeader=X-Response-Time, $\{responseTime:120}  # Adds response time in header
+        - SetResponseHeader=X-Powered-By, SGDI Gateway  # Identifies the gateway in responses
+
+# -------------------------------------------------------------------------
+# EUREKA CONFIGURATION
+# -------------------------------------------------------------------------
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/  # Eureka server URL for registration
+  instance:
+    prefer-ip-address: true  # Uses IP address instead of hostname for registration
+
+# -------------------------------------------------------------------------
+# RESILIENCE4J CIRCUIT BREAKER CONFIGURATION
+# -------------------------------------------------------------------------
+resilience4j:
+  circuitbreaker:
+    instances:
+      # User service configuration
+      userServiceCircuitBreaker:
+        registerHealthIndicator: true            # Exposes health metrics via actuator
+        slidingWindowSize: 10                    # Number of requests to consider for circuit state
+        minimumNumberOfCalls: 5                  # Minimum number of calls before calculating failure rate
+        permittedNumberOfCallsInHalfOpenState: 3 # Number of allowed calls in half-open state
+        automaticTransitionFromOpenToHalfOpenEnabled: true  # Automatic transition from open to half-open
+        waitDurationInOpenState: 5s              # Waiting time before changing to half-open state
+        failureRateThreshold: 50                 # Percentage of failures needed to open the circuit
+        eventConsumerBufferSize: 10              # Buffer size for events
+      
+      # Similar configuration for other services
+      documentServiceCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+      
+      workspaceServiceCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+      
+      chatServiceCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+      
+      authServiceCircuitBreaker:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+
+  # -------------------------------------------------------------------------
+  # RESILIENCE4J TIME LIMITER CONFIGURATION
+  # -------------------------------------------------------------------------
+  timelimiter:
+    instances:
+      # Timeout for each service
+      userServiceCircuitBreaker:
+        timeoutDuration: 5s  # Maximum waiting time before considering the request as failed
+      documentServiceCircuitBreaker:
+        timeoutDuration: 5s
+      workspaceServiceCircuitBreaker:
+        timeoutDuration: 5s
+      chatServiceCircuitBreaker:
+        timeoutDuration: 5s
+      authServiceCircuitBreaker:
+        timeoutDuration: 5s
+
+# -------------------------------------------------------------------------
+# JWT CONFIGURATION
+# -------------------------------------------------------------------------
+jwt:
+  # Secret key to validate JWT tokens
+  # CAUTION: Use a more secure key in production and store it in a vault
+  secret: defaultsecretkeymustbelongerthan256bits123456789101112
+
+# -------------------------------------------------------------------------
+# ACTUATOR CONFIGURATION FOR MONITORING
+# -------------------------------------------------------------------------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # Exposes all monitoring endpoints (restrict in production)
+  endpoint:
+    health:
+      show-details: always  # Shows complete health details
+      probes:
+        enabled: true  # Enables health probes for Kubernetes integration`
