@@ -2,197 +2,222 @@
 
 ## What is a Circuit Breaker?
 
-The Circuit Breaker pattern is a design pattern used in modern software development to prevent cascading failures in distributed systems like microservices architectures. It's named after electrical circuit breakers which protect electrical circuits from damage by automatically interrupting the flow of electricity when a fault is detected.
+The Circuit Breaker pattern is a design pattern used in software development to detect failures and prevent them from constantly recurring. It's named after electrical circuit breakers that automatically interrupt electrical flow when a fault is detected.
 
-In software terms, a circuit breaker monitors calls to external systems and services. If a service becomes slow or unresponsive, the circuit breaker "trips" and prevents further calls to that failing service for a specified period, allowing it time to recover.
+In a microservices architecture, the Circuit Breaker pattern helps prevent cascade failures by monitoring for failures when calling service dependencies. When the failures reach a certain threshold, the "circuit breaker trips" and all further calls to the failing service return with an error or a fallback response without actually making the call to the failing service.
 
-## Why Use Circuit Breakers?
-
-In a microservices architecture, services communicate with each other over the network. These communications can fail for various reasons:
-- Network issues
-- Service unavailability 
-- Resource exhaustion
-- Long response times
-
-Without circuit breakers, these issues can lead to:
-1. **Cascading Failures**: When one service fails, it can bring down dependent services
-2. **Resource Wastage**: Continuously trying to reach unavailable services wastes system resources
-3. **Degraded User Experience**: Users experience timeouts and errors
-4. **System Overload**: Failed services get overwhelmed with retry attempts, making recovery harder
-
-## Circuit Breaker States
+## How Circuit Breakers Work
 
 A circuit breaker typically operates in three states:
 
-1. **CLOSED**: The normal state where requests pass through to the service. Failures are monitored and counted.
+### 1. CLOSED State
+- Normal operation
+- All calls pass through to the service
+- Failures are monitored and counted
+- If failures exceed a threshold, the circuit transitions to OPEN state
 
-2. **OPEN**: When failure thresholds are exceeded, the circuit breaker transitions to this state. Requests to the failing service are rejected immediately without attempting to call the service. This gives the failing service time to recover.
+### 2. OPEN State
+- Circuit has tripped
+- All requests to the service immediately fail without attempting calls
+- After a configured timeout period, the circuit transitions to HALF-OPEN state
 
-3. **HALF-OPEN**: After a specified waiting time in the OPEN state, the circuit breaker allows a limited number of test requests to pass through. If these requests succeed, the circuit breaker returns to the CLOSED state. If they fail, it returns to the OPEN state for another waiting period.
+### 3. HALF-OPEN State
+- Test mode to check if the service has recovered
+- A limited number of test requests are allowed through
+- If these test requests succeed, the circuit returns to CLOSED state
+- If they fail, the circuit returns to OPEN state
 
-## Resilience4j in API Gateway
+## Resilience4j Overview
 
-[Resilience4j](https://resilience4j.readme.io/) is a lightweight fault tolerance library designed for Java 8 and functional programming. It's inspired by Netflix Hystrix but designed to be more lightweight and modular.
+Resilience4j is a lightweight fault tolerance library designed for functional programming with Java 8 and above. It was inspired by Netflix Hystrix but redesigned for Java 8 with functional programming in mind.
 
-### Implementation in API Gateway
+Key features of Resilience4j include:
+- Circuit Breaker pattern implementation
+- Rate Limiting
+- Bulkhead pattern (isolation)
+- Automatic retries
+- Timeout handling
+- Cache support
 
-For our SGDI project's API Gateway, Resilience4j is used to protect downstream services and ensure the overall system remains operational even when some services fail.
+## Implementation in our API Gateway
 
-### Basic Configuration
+### Dependencies
 
-Here's how Resilience4j Circuit Breaker is configured in our API Gateway:
+Our API Gateway uses Resilience4j through Spring Cloud Circuit Breaker. The dependency is included in the `pom.xml`:
+
+```xml
+<!-- Circuit Breaker - Resilience4j -->
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-circuitbreaker-reactor-resilience4j</artifactId>
+</dependency>
+```
+
+### Configuration
+
+#### YAML Configuration
+
+Our circuit breakers are configured in `application.yml`:
 
 ```yaml
 resilience4j:
   circuitbreaker:
     instances:
-      defaultCircuitBreaker:
+      userServiceCircuitBreaker:
         registerHealthIndicator: true
-        slidingWindowType: COUNT_BASED
         slidingWindowSize: 10
-        failureRateThreshold: 50
-        waitDurationInOpenState: 10000
+        minimumNumberOfCalls: 5
         permittedNumberOfCallsInHalfOpenState: 3
         automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+        eventConsumerBufferSize: 10
+      # Similar configurations for other services
       documentServiceCircuitBreaker:
-        registerHealthIndicator: true
-        slidingWindowType: COUNT_BASED
-        slidingWindowSize: 10
-        failureRateThreshold: 50
-        waitDurationInOpenState: 5000
-        permittedNumberOfCallsInHalfOpenState: 3
-        automaticTransitionFromOpenToHalfOpenEnabled: true
+        # ...
+      workspaceServiceCircuitBreaker:
+        # ...
+      chatServiceCircuitBreaker:
+        # ...
+      authServiceCircuitBreaker:
+        # ...
+  timelimiter:
+    instances:
+      userServiceCircuitBreaker:
+        timeoutDuration: 5s
+      # Other service time limiters...
 ```
 
-### Understanding The Configuration Parameters
+#### Java Configuration
 
-- **registerHealthIndicator**: Registers a health indicator for the circuit breaker
-- **slidingWindowType**: Type of sliding window (COUNT_BASED or TIME_BASED)
-- **slidingWindowSize**: Size of the sliding window used to record the outcome of calls
-- **failureRateThreshold**: Percentage of failed calls that will trip the circuit (e.g., 50 = 50%)
-- **waitDurationInOpenState**: Time (in ms) the circuit stays open before attempting to test the service
-- **permittedNumberOfCallsInHalfOpenState**: Number of calls allowed when in half-open state
-- **automaticTransitionFromOpenToHalfOpenEnabled**: Enables automatic transition from open to half-open
-
-### Java Configuration Example
-
-Here's how we implement circuit breakers in our API Gateway:
+In addition to the YAML configuration, we have programmatic configuration in `GatewayConfig.java`:
 
 ```java
-@Configuration
-public class CircuitBreakerConfig {
+@Bean
+public Customizer<ReactiveResilience4JCircuitBreakerFactory> defaultCustomizer() {
+    CircuitBreakerConfig circuitBreakerConfig = CircuitBreakerConfig.custom()
+            .failureRateThreshold(50)
+            .waitDurationInOpenState(Duration.ofMillis(1000))
+            .slidingWindowSize(10)
+            .build();
 
-    @Bean
-    public Customizer<Resilience4JCircuitBreakerFactory> defaultCustomizer() {
-        return factory -> factory.configureDefault(id -> new Resilience4JConfigBuilder(id)
-                .circuitBreakerConfig(io.github.resilience4j.circuitbreaker.CircuitBreakerConfig.custom()
-                        .slidingWindowSize(10)
-                        .failureRateThreshold(50)
-                        .waitDurationInOpenState(Duration.ofSeconds(10))
-                        .permittedNumberOfCallsInHalfOpenState(3)
-                        .build())
-                .timeLimiterConfig(TimeLimiterConfig.custom()
-                        .timeoutDuration(Duration.ofSeconds(3))
-                        .build())
-                .build());
-    }
-    
-    @Bean
-    public Customizer<Resilience4JCircuitBreakerFactory> specificCustomizer() {
-        return factory -> factory.configure(builder -> builder
-                .circuitBreakerConfig(io.github.resilience4j.circuitbreaker.CircuitBreakerConfig.custom()
-                        .slidingWindowSize(10)
-                        .failureRateThreshold(40)
-                        .waitDurationInOpenState(Duration.ofSeconds(5))
-                        .permittedNumberOfCallsInHalfOpenState(2)
-                        .build())
-                .timeLimiterConfig(TimeLimiterConfig.custom()
-                        .timeoutDuration(Duration.ofSeconds(2))
-                        .build()),
-                "documentServiceCircuitBreaker", "workspaceServiceCircuitBreaker");
-    }
+    TimeLimiterConfig timeLimiterConfig = TimeLimiterConfig.custom()
+            .timeoutDuration(Duration.ofSeconds(5))
+            .build();
+
+    return factory -> factory.configureDefault(id -> new Resilience4JConfigBuilder(id)
+            .circuitBreakerConfig(circuitBreakerConfig)
+            .timeLimiterConfig(timeLimiterConfig)
+            .build());
 }
 ```
 
-### Using Circuit Breakers in Route Configuration
+### Route Configuration with Circuit Breakers
 
-In our Spring Cloud Gateway implementation, circuit breakers are applied to routes:
+Circuit breakers are applied to routes in the Gateway configuration:
 
 ```java
-@Configuration
-public class GatewayRouteConfig {
-
-    @Bean
-    public RouteLocator routeLocator(RouteLocatorBuilder builder, CircuitBreakerFactory circuitBreakerFactory) {
-        return builder.routes()
-                .route("document-service", r -> r.path("/api/documents/**")
-                        .filters(f -> f.circuitBreaker(config -> config
-                                .setName("documentServiceCircuitBreaker")
-                                .setFallbackUri("forward:/fallback/documents")))
-                        .uri("lb://sgdi-document-service"))
-                .route("workspace-service", r -> r.path("/api/workspaces/**")
-                        .filters(f -> f.circuitBreaker(config -> config
-                                .setName("workspaceServiceCircuitBreaker") 
-                                .setFallbackUri("forward:/fallback/workspaces")))
-                        .uri("lb://sgdi-workspace-service"))
-                .build();
-    }
-    
-    @RestController
-    @RequestMapping("/fallback")
-    public class FallbackController {
-    
-        @GetMapping("/documents")
-        public ResponseEntity<Map<String, String>> documentServiceFallback() {
-            Map<String, String> response = new HashMap<>();
-            response.put("status", "error");
-            response.put("message", "Document service is currently unavailable. Please try again later.");
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
-        }
-        
-        @GetMapping("/workspaces")
-        public ResponseEntity<Map<String, String>> workspaceServiceFallback() {
-            Map<String, String> response = new HashMap<>();
-            response.put("status", "error");
-            response.put("message", "Workspace service is currently unavailable. Please try again later.");
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
-        }
-    }
+@Bean
+public RouteLocator customeRouteLocator(RouteLocatorBuilder builder) {
+    return builder.routes()
+            // User Service Routes
+            .route("user-service", r -> r.path("/api/users/**")
+                    .filters(f -> f
+                            .circuitBreaker(config -> config
+                                    .setName("userServiceCircuitBreaker")
+                                    .setFallbackUri("forward:/fallback/user-service"))
+                            .rewritePath("/api/users/(?<segment>.*)", "/api/users/${segment}"))
+                    .uri("lb://user-service"))
+            // Other service routes...
+            .build();
 }
 ```
+
+### Fallback Handling
+
+When a circuit breaker trips, requests are redirected to dedicated fallback endpoints. Our fallbacks are handled by `FallbackController.java`:
+
+```java
+@RestController
+@RequestMapping("/fallback")
+public class FallbackController {
+
+    @GetMapping("/user-service")
+    public Mono<ResponseEntity<Object>> userServiceFallback() {
+        Map<String, Object> response = new HashMap<>();
+        response.put("status", "error");
+        response.put("message", "Le service utilisateur est indisponible. Veuillez réessayer plus tard.");
+
+        return Mono.just(ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response));
+    }
+
+    // Other service fallbacks...
+}
+```
+
+## Understanding Configuration Parameters
+
+### Key Circuit Breaker Parameters
+
+| Parameter | Description |
+|-----------|-------------|
+| `registerHealthIndicator` | Registers a health indicator for monitoring |
+| `slidingWindowSize` | Number of calls considered for failure calculation |
+| `minimumNumberOfCalls` | Minimum calls required before calculating failure rate |
+| `permittedNumberOfCallsInHalfOpenState` | Number of calls allowed in half-open state |
+| `automaticTransitionFromOpenToHalfOpenEnabled` | Auto transition from open to half-open |
+| `waitDurationInOpenState` | Time circuit stays open before testing service |
+| `failureRateThreshold` | Percentage of failures that trip circuit (e.g., 50 = 50%) |
+| `eventConsumerBufferSize` | Buffer size for circuit breaker events |
+
+### Time Limiter Parameters
+
+| Parameter | Description |
+|-----------|-------------|
+| `timeoutDuration` | Maximum duration allowed for a call before timing out |
 
 ## Monitoring Circuit Breakers
 
-Resilience4j provides integration with Spring Boot Actuator for monitoring:
+Our circuit breakers expose health and metrics information through Spring Boot Actuator, enabled in the `application.yml`:
 
 ```yaml
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,circuitbreakers,circuitbreakerevents
+        include: "*"
   endpoint:
     health:
       show-details: always
-  health:
-    circuitbreakers:
-      enabled: true
+      probes:
+        enabled: true
 ```
 
-This configuration exposes endpoints to check circuit breaker status:
-- `/actuator/circuitbreakers`: Lists all circuit breakers and their states
-- `/actuator/circuitbreakerevents`: Shows circuit breaker events (state transitions, failures, etc.)
+This configuration allows monitoring of circuit breakers through:
+- `/actuator/health` - Health status of all circuit breakers
+- `/actuator/circuitbreakerevents` - Circuit breaker events (if enabled)
+- `/actuator/metrics` - Detailed metrics including circuit breaker statistics
 
-## Best Practices
+## Best Practices and Recommendations
 
-1. **Customize per Service**: Configure different circuit breaker settings for different services based on their characteristics
-2. **Set Appropriate Thresholds**: Choose failure thresholds and window sizes based on service reliability and importance
-3. **Implement Fallbacks**: Always provide meaningful fallbacks for degraded functionality
-4. **Monitor and Adjust**: Regularly review circuit breaker metrics and adjust configurations as needed
-5. **Test Failure Scenarios**: Actively test how your system behaves when circuits open
+1. **Customize per Service**: Configure different thresholds for different services based on their specific characteristics and importance.
+
+2. **Appropriate Thresholds**: Set failure rate thresholds that make sense for each service - critical services might need lower thresholds.
+
+3. **Meaningful Fallbacks**: Always provide useful fallback responses that help users understand what's happening.
+
+4. **Timeout Configuration**: Set appropriate timeouts that balance between user experience and allowing services enough time to respond.
+
+5. **Monitor and Adjust**: Regularly review circuit breaker metrics and adjust configurations as needed.
+
+6. **Test Failure Scenarios**: Actively test how your system behaves when circuits open by simulating service failures.
+
+7. **Consider Rate Limiting**: Combine circuit breakers with rate limiters for comprehensive protection against overload.
 
 ## Conclusion
 
-By implementing circuit breakers with Resilience4j in our API Gateway, we achieve greater system resilience. The API Gateway acts as a protective layer, intelligently routing requests and preventing cascading failures. Circuit breakers help our microservices architecture maintain stability and responsiveness even when individual services experience issues.
+The Circuit Breaker pattern implemented with Resilience4j in our API Gateway provides crucial stability for our microservices architecture. By detecting service failures and providing fallback responses, we prevent cascading failures and ensure a more resilient system.
 
-This pattern is essential for building robust distributed systems that can gracefully handle the inherent challenges of microservices communication.
+Our implementation uses a combination of YAML configuration and Java-based configuration to provide flexible, robust circuit breaking capabilities with appropriate fallbacks for each service.
+
+This pattern is essential for building reliable distributed systems that gracefully handle the inevitable failures in a complex microservices landscape.
