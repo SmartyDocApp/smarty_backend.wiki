@@ -29,6 +29,7 @@ Good to know:
 ## Summary:
 ### Config/:
 - [Application.yml](https://github.com/SmartyDocApp/smarty_backend/wiki/Application.yml-(-ressources))
+- [JWT Explain in the project (French Version)](https://github.com/SmartyDocApp/smarty_backend/wiki/JWT-Explain-in-my-app-(French-version))
 
 ### Core:
 - [FallBack method (FallBackController)](https://github.com/SmartyDocApp/smarty_backend/wiki/FallBacks-in-Api%E2%80%90gateway)
